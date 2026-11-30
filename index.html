@@ -141,6 +141,38 @@
             visibility: visible;
         }
 
+        /* ===== VIDEO YOUTUBE ===== */
+        .video-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-container {
+            max-width: 900px;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #000;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: 0;
+        }
+
+        @media (max-width: 480px) {
+            .video-section { padding: 25px 15px 0; }
+        }
+
         /* ===== BANNER ===== */
         .banner {
             position: relative;
@@ -451,6 +483,19 @@
             </div>
         </div>
     </header>
+
+    <!-- ===== VIDEO DE YOUTUBE ARRIBA ===== -->
+    <section class="video-section">
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/ixJI-A6Fr0Y" 
+                title="RVC Studio | Mezcla y Masterización"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </section>
 
     <section class="banner">
         <div class="banner-text">Mezcla y Masterización</div>
