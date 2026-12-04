@@ -141,12 +141,12 @@
             visibility: visible;
         }
 
-        /* ===== VIDEO YOUTUBE ===== */
+        /* ===== VIDEO YOUTUBE (AHORA DEBAJO DEL BANNER + CINTA) ===== */
         .video-section {
             width: 100%;
             display: flex;
             justify-content: center;
-            padding: 40px 20px 0;
+            padding: 15px 20px 30px;
             position: relative;
             z-index: 1;
         }
@@ -170,7 +170,7 @@
         }
 
         @media (max-width: 480px) {
-            .video-section { padding: 25px 15px 0; }
+            .video-section { padding: 10px 15px 20px; }
         }
 
         /* ===== BANNER ===== */
@@ -227,7 +227,7 @@
             max-width: 900px;
             width: 100%;
             margin: 0 auto;
-            padding: 50px 20px;
+            padding: 30px 20px 50px;
             position: relative;
             z-index: 1;
         }
@@ -399,20 +399,66 @@
             .price-box .price-value { font-size: 2.2rem; }
         }
 
-        /* --- BARRA PROMOCIONAL AZUL GALAXIA (Cinta giratoria CENTRADA) --- */
+        /* ============================================================
+           BARRA PROMOCIONAL — AZUL OSCURO ACABADO "PINTURA DE AUTO"
+           ============================================================ */
         .barra-navegacion-secundaria {
+            position: relative;
             width: 100%;
-            background-color: #4da6ff;
-            padding: 12px 0;
+            padding: 13px 0;
             overflow: hidden;
             white-space: nowrap;
-            box-shadow: 0 2px 10px rgba(77, 166, 255, 0.4);
             text-align: center;
+            background:
+                linear-gradient(180deg,
+                    rgba(255,255,255,0.22) 0%,
+                    rgba(255,255,255,0.05) 16%,
+                    rgba(255,255,255,0.00) 38%,
+                    rgba(0,0,0,0.22) 78%,
+                    rgba(0,0,0,0.42) 100%),
+                linear-gradient(90deg,
+                    #061a38 0%,
+                    #0a2b5c 20%,
+                    #12508f 50%,
+                    #0a2b5c 80%,
+                    #061a38 100%);
+            border-top: 1px solid rgba(150, 200, 255, 0.30);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.60);
+            box-shadow:
+                0 4px 18px rgba(0, 20, 60, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .barra-navegacion-secundaria::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(100deg,
+                rgba(255,255,255,0)    0%,
+                rgba(255,255,255,0.10) 40%,
+                rgba(255,255,255,0.42) 50%,
+                rgba(255,255,255,0.10) 60%,
+                rgba(255,255,255,0)    100%);
+            transform: translateX(-120%);
+            animation: brillo-cinta 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes brillo-cinta {
+            0%   { transform: translateX(-120%) skewX(-14deg); }
+            55%  { transform: translateX(320%)  skewX(-14deg); }
+            100% { transform: translateX(320%)  skewX(-14deg); }
         }
 
         .scroll-container {
             display: inline-block;
             animation: marquee 20s linear infinite;
+            position: relative;
+            z-index: 1;
         }
 
         .scroll-container a {
@@ -423,40 +469,327 @@
             text-transform: uppercase;
             font-size: 0.95rem;
             transition: opacity 0.3s ease;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
         }
 
-        .scroll-container a:hover {
-            opacity: 0.7;
-        }
+        .scroll-container a:hover { opacity: 0.7; }
 
         @keyframes marquee {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
 
-        .scroll-container:hover {
-            animation-play-state: paused;
-        }
+        .scroll-container:hover { animation-play-state: paused; }
 
-        /* Responsive para la barra */
         @media (max-width: 768px) {
-            .barra-navegacion-secundaria {
-                padding: 10px 0;
-            }
-            .scroll-container {
-                animation: marquee 15s linear infinite;
-            }
-            .scroll-container a {
-                font-size: 0.8rem;
-                margin: 0 15px;
-            }
+            .barra-navegacion-secundaria { padding: 11px 0; }
+            .scroll-container { animation: marquee 15s linear infinite; }
+            .scroll-container a { font-size: 0.8rem; margin: 0 15px; }
         }
 
         @media (max-width: 480px) {
-            .scroll-container a {
-                font-size: 0.7rem;
-                margin: 0 10px;
+            .scroll-container a { font-size: 0.7rem; margin: 0 10px; }
+        }
+
+        /* ============================================================
+           BANNER DEL CANAL DE YOUTUBE
+           ============================================================ */
+        .channel-banner-section {
+            max-width: 1000px;
+            margin: 40px auto 30px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .channel-banner {
+            background: rgba(15, 15, 20, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .channel-banner-cover {
+            height: 150px;
+            position: relative;
+            background:
+                radial-gradient(ellipse at 30% 40%, rgba(77, 166, 255, 0.40) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 60%, rgba(18, 80, 143, 0.60) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.50) 0%, transparent 70%),
+                linear-gradient(135deg, #0a1f3d 0%, #0a2b5c 50%, #12508f 100%);
+        }
+
+        .channel-info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            padding: 0 28px 28px;
+            margin-top: -55px;
+            position: relative;
+        }
+
+        .channel-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid #0f0f14;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #12508f;
+        }
+
+        .channel-avatar img,
+        .channel-avatar svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .channel-details {
+            flex: 1;
+            padding-top: 60px;
+            min-width: 0;
+        }
+
+        .channel-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+            text-decoration: none;
+            display: inline-block;
+            transition: color 0.2s;
+            line-height: 1.2;
+        }
+
+        .channel-name:hover { color: #4da6ff; }
+
+        .channel-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: #a0a0b0;
+            margin-bottom: 14px;
+        }
+
+        .channel-handle {
+            color: #4da6ff;
+            font-weight: 600;
+        }
+
+        .meta-dot { color: #606080; }
+
+        .channel-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #c0c0d0;
+            margin-bottom: 14px;
+        }
+
+        .desc-text-full { display: none; }
+        .channel-description.expanded .desc-text-short { display: none; }
+        .channel-description.expanded .desc-text-full { display: inline; }
+
+        .channel-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+            align-items: center;
+        }
+
+        .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(77, 166, 255, 0.10);
+            border: 1px solid rgba(77, 166, 255, 0.25);
+            border-radius: 20px;
+            color: #4da6ff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .channel-link:hover {
+            background: rgba(77, 166, 255, 0.20);
+            border-color: rgba(77, 166, 255, 0.50);
+            color: #7bbfff;
+        }
+
+        .hidden-link { display: none; }
+        .channel-links.expanded .hidden-link { display: inline-flex; }
+
+        .more-toggle {
+            background: none;
+            border: none;
+            color: #a0a0b0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 4px 6px;
+            transition: color 0.2s;
+            font-family: inherit;
+        }
+
+        .more-toggle:hover { color: #ffffff; }
+
+        @media (max-width: 768px) {
+            .channel-info-row {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                margin-top: -55px;
+                padding: 0 20px 24px;
+                gap: 12px;
             }
+            .channel-avatar { width: 90px; height: 90px; }
+            .channel-details { padding-top: 0; }
+            .channel-name { font-size: 1.5rem; }
+            .channel-meta,
+            .channel-links { justify-content: center; }
+        }
+
+        /* ============================================================
+           CARRUSEL DE VIDEOS (se mueve hacia la derecha como comerciales)
+           ============================================================ */
+        .video-carousel-section {
+            width: 100%;
+            padding: 30px 0 40px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-carousel-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-right 45s linear infinite;
+            will-change: transform;
+        }
+
+        .video-carousel-track.paused {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee-right {
+            from { transform: translateX(-50%); }
+            to   { transform: translateX(0); }
+        }
+
+        .carousel-video {
+            position: relative;
+            width: 320px;
+            height: 180px;
+            margin-right: 16px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            flex-shrink: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .carousel-video:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 30px rgba(77, 166, 255, 0.30);
+            border-color: rgba(77, 166, 255, 0.40);
+        }
+
+        .carousel-video img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-video .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.30);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .carousel-video:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .carousel-video .play-overlay i {
+            font-size: 2.4rem;
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+        }
+
+        .carousel-video.playing {
+            cursor: default;
+            transform: none;
+        }
+
+        .carousel-video.playing:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .carousel-video iframe,
+        .carousel-video > div[id^="yt-carousel-"] {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .carousel-close-btn {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.75);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s ease;
+            font-family: inherit;
+            padding: 0;
+        }
+
+        .carousel-close-btn:hover {
+            background: rgba(220, 50, 50, 0.95);
+        }
+
+        @media (max-width: 768px) {
+            .carousel-video { width: 260px; height: 146px; }
+            .video-carousel-track { animation-duration: 40s; }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-video { width: 220px; height: 124px; margin-right: 12px; }
+            .video-carousel-track { animation-duration: 32s; }
         }
     </style>
 </head>
@@ -484,7 +817,86 @@
         </div>
     </header>
 
-    <!-- ===== VIDEO DE YOUTUBE ARRIBA ===== -->
+    <!-- ===== BANNER ===== -->
+    <section class="banner">
+        <div class="banner-text">Mezcla y Masterización</div>
+    </section>
+
+    <!-- ===== CINTA AZUL ===== -->
+    <nav class="barra-navegacion-secundaria">
+        <div class="scroll-container">
+            <a href="beats.html">🎵 Beats</a>
+            <a href="novedades.html">📰 Novedades</a>
+            <a href="contacto.html">📧 Contacto</a>
+            <!-- Repetido para efecto infinito -->
+            <a href="beats.html">🎵 Beats</a>
+            <a href="novedades.html">📰 Novedades</a>
+            <a href="contacto.html">📧 Contacto</a>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         BANNER DEL CANAL DE YOUTUBE (justo debajo de la cinta azul)
+         ============================================================ -->
+    <section class="channel-banner-section">
+        <div class="channel-banner">
+            <!-- Portada del canal -->
+            <div class="channel-banner-cover"></div>
+
+            <div class="channel-info-row">
+                <!-- Logo / Avatar del canal (reemplazable) -->
+                <a href="https://youtube.com/@bannymont" target="_blank" rel="noopener" style="text-decoration:none;">
+                    <div class="channel-avatar" aria-label="Logo Banny Mont">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="50" fill="#12508f"/>
+                            <text x="50" y="63" font-size="36" text-anchor="middle" fill="#ffffff"
+                                  font-family="Arial, Helvetica, sans-serif" font-weight="bold">BM</text>
+                        </svg>
+                    </div>
+                </a>
+
+                <div class="channel-details">
+                    <!-- Nombre del canal -->
+                    <a href="https://youtube.com/@bannymont" target="_blank" rel="noopener" class="channel-name">Banny Mont</a>
+
+                    <!-- @usuario · subs · videos -->
+                    <div class="channel-meta">
+                        <span class="channel-handle">@bannymont</span>
+                        <span class="meta-dot">•</span>
+                        <span class="channel-subs">1.5K suscriptores</span>
+                        <span class="meta-dot">•</span>
+                        <span class="channel-videos-count">48 videos</span>
+                    </div>
+
+                    <!-- Descripción con botón más -->
+                    <div class="channel-description" id="channelDescription">
+                        <span class="desc-text-short">music producer</span>
+                        <span class="desc-text-full">music producer. Bienvenido a mi canal, aquí encontrarás beats, instrumentales y contenido sobre producción musical. Suscríbete para más contenido exclusivo.</span>
+                        <button class="more-toggle" data-target="channelDescription" type="button">...más</button>
+                    </div>
+
+                    <!-- Enlaces del canal con botón más -->
+                    <div class="channel-links" id="channelLinks">
+                        <a href="https://instagram.com/bannymont" target="_blank" rel="noopener" class="channel-link">
+                            <i class="fab fa-instagram"></i> @bannymont
+                        </a>
+                        <a href="https://tiktok.com/@bannymont" target="_blank" rel="noopener" class="channel-link">
+                            <i class="fab fa-tiktok"></i> @bannymont
+                        </a>
+                        <a href="https://open.spotify.com/" target="_blank" rel="noopener" class="channel-link hidden-link">
+                            <i class="fab fa-spotify"></i> Banny Mont
+                        </a>
+                        <a href="https://soundcloud.com/" target="_blank" rel="noopener" class="channel-link hidden-link">
+                            <i class="fab fa-soundcloud"></i> Banny Mont
+                        </a>
+                        <button class="more-toggle" data-target="channelLinks" type="button">...más</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIDEO ORIGINAL (AHORA DEBAJO DEL BANNER + CINTA) ===== -->
     <section class="video-section">
         <div class="video-container">
             <iframe 
@@ -497,21 +909,12 @@
         </div>
     </section>
 
-    <section class="banner">
-        <div class="banner-text">Mezcla y Masterización</div>
+    <!-- ============================================================
+         CARRUSEL DE VIDEOS (se mueve a la derecha, se detiene al reproducir)
+         ============================================================ -->
+    <section class="video-carousel-section">
+        <div class="video-carousel-track" id="carouselTrack"></div>
     </section>
-    
-    <nav class="barra-navegacion-secundaria">
-        <div class="scroll-container">
-            <a href="beats.html">🎵 Beats</a>
-            <a href="novedades.html">📰 Novedades</a>
-            <a href="contacto.html">📧 Contacto</a>
-            <!-- Repetido para efecto infinito -->
-            <a href="beats.html">🎵 Beats</a>
-            <a href="novedades.html">📰 Novedades</a>
-            <a href="contacto.html">📧 Contacto</a>
-        </div>
-    </nav>
 
     <main class="container">
         <div class="card" id="servicio">
@@ -578,6 +981,180 @@
     <footer>
         &copy; 2025 RVC Studio. Todos los derechos reservados.
     </footer>
+
+    <!-- ============================================================
+         SCRIPTS: API de YouTube + lógica del carrusel + botones "más"
+         ============================================================ -->
+    <script>
+    (function loadYouTubeAPI() {
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        var firstScript = document.getElementsByTagName('script')[0];
+        firstScript.parentNode.insertBefore(tag, firstScript);
+    })();
+
+    var ytApiReady = false;
+    var ytPlayers = {};
+    var ytPlayerCounter = 0;
+
+    function onYouTubeIframeAPIReady() {
+        ytApiReady = true;
+    }
+
+    (function() {
+        /* ============================================================
+           CONFIGURA AQUÍ TUS VIDEOS DEL CARRUSEL
+           Reemplaza cada "id" con el ID real de tu video de YouTube
+           (lo que va después de watch?v= en la URL).
+           ============================================================ */
+        var carouselVideos = [
+            { id: 'ixJI-A6Fr0Y', title: 'RVC Studio - Video 1' },
+            { id: 'ixJI-A6Fr0Y', title: 'RVC Studio - Video 2' },
+            { id: 'ixJI-A6Fr0Y', title: 'RVC Studio - Video 3' },
+            { id: 'ixJI-A6Fr0Y', title: 'RVC Studio - Video 4' },
+            { id: 'ixJI-A6Fr0Y', title: 'RVC Studio - Video 5' },
+            { id: 'ixJI-A6Fr0Y', title: 'RVC Studio - Video 6' }
+        ];
+
+        var carouselTrack = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            carouselTrack = document.getElementById('carouselTrack');
+            buildCarousel();
+            setupMoreToggles();
+            setupCarouselClicks();
+        });
+
+        /* ---------- Construir HTML del carrusel (2 copias para bucle) ---------- */
+        function buildCarousel() {
+            if (!carouselTrack) return;
+            var html = '';
+            for (var copy = 0; copy < 2; copy++) {
+                carouselVideos.forEach(function(v) {
+                    html += '<div class="carousel-video" data-video-id="' + v.id + '" data-title="' + v.title + '" title="' + v.title + '">'
+                          +   '<img src="https://img.youtube.com/vi/' + v.id + '/mqdefault.jpg" alt="' + v.title + '" loading="lazy">'
+                          +   '<div class="play-overlay"><i class="fas fa-play"></i></div>'
+                          + '</div>';
+                });
+            }
+            carouselTrack.innerHTML = html;
+        }
+
+        /* ---------- Botones "...más" del banner del canal ---------- */
+        function setupMoreToggles() {
+            document.querySelectorAll('.more-toggle').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var target = document.getElementById(btn.dataset.target);
+                    if (!target) return;
+                    target.classList.toggle('expanded');
+                    var isOpen = target.classList.contains('expanded');
+                    btn.textContent = isOpen ? '...menos' : '...más';
+                });
+            });
+        }
+
+        /* ---------- Click en un video del carrusel ---------- */
+        function setupCarouselClicks() {
+            document.querySelectorAll('.carousel-video').forEach(function(slot) {
+                slot.addEventListener('click', function(e) {
+                    if (e.target.closest('.carousel-close-btn')) return;
+                    if (slot.classList.contains('playing')) return;
+                    if (slot.querySelector('iframe, [id^="yt-carousel-"]')) return;
+                    startVideo(slot);
+                });
+            });
+        }
+
+        function startVideo(slot) {
+            var videoId = slot.dataset.videoId;
+            var title = slot.dataset.title || 'Video';
+
+            slot.innerHTML = '';
+
+            if (ytApiReady) {
+                var playerId = 'yt-carousel-' + (ytPlayerCounter++);
+                var div = document.createElement('div');
+                div.id = playerId;
+                slot.appendChild(div);
+
+                var player = new YT.Player(playerId, {
+                    videoId: videoId,
+                    playerVars: {
+                        'autoplay': 1,
+                        'playsinline': 1,
+                        'rel': 0,
+                        'modestbranding': 1
+                    },
+                    events: {
+                        'onStateChange': function(ev) {
+                            if (ev.data === YT.PlayerState.ENDED) {
+                                restoreSlot(slot);
+                            }
+                        }
+                    }
+                });
+                ytPlayers[playerId] = player;
+            } else {
+                var iframe = document.createElement('iframe');
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId)
+                           + '?autoplay=1&playsinline=1&rel=0';
+                iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+                iframe.allowFullscreen = true;
+                iframe.title = title;
+                slot.appendChild(iframe);
+            }
+
+            addCloseButton(slot);
+            slot.classList.add('playing');
+            if (carouselTrack) carouselTrack.classList.add('paused');
+        }
+
+        function addCloseButton(slot) {
+            var btn = document.createElement('button');
+            btn.className = 'carousel-close-btn';
+            btn.type = 'button';
+            btn.innerHTML = '&times;';
+            btn.title = 'Cerrar video';
+            btn.setAttribute('aria-label', 'Cerrar video');
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                restoreSlot(slot);
+            });
+            slot.appendChild(btn);
+        }
+
+        function restoreSlot(slot) {
+            var videoId = slot.dataset.videoId;
+            var title = slot.dataset.title || 'Video';
+
+            var innerDiv = slot.querySelector('div[id^="yt-carousel-"]');
+            if (innerDiv && ytPlayers[innerDiv.id]) {
+                try { ytPlayers[innerDiv.id].destroy(); } catch(err) {}
+                delete ytPlayers[innerDiv.id];
+            }
+
+            slot.innerHTML = '';
+            slot.classList.remove('playing');
+
+            var img = document.createElement('img');
+            img.src = 'https://img.youtube.com/vi/' + encodeURIComponent(videoId) + '/mqdefault.jpg';
+            img.alt = title;
+            img.loading = 'lazy';
+            slot.appendChild(img);
+
+            var overlay = document.createElement('div');
+            overlay.className = 'play-overlay';
+            overlay.innerHTML = '<i class="fas fa-play"></i>';
+            slot.appendChild(overlay);
+
+            // Si no queda ningún otro video reproduciéndose, reanudar el carrusel
+            var anyPlaying = document.querySelectorAll('.carousel-video.playing').length > 0;
+            if (!anyPlaying && carouselTrack) {
+                carouselTrack.classList.remove('paused');
+            }
+        }
+    })();
+    </script>
 
 </body>
 </html>
